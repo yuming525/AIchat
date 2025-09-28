@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "name": "Harry Potter",
+    "skills": ["魔法", "飞行", "冒险"]
+  },
+  {
+    "id": 2,
+    "name": "Socrates",
+    "skills": ["哲学", "辩论", "教育"]
+  },
+  {
+    "id": 3,
+    "name": "Sherlock Holmes",
+    "skills": ["推理", "观察", "侦探"]
+  }
+]

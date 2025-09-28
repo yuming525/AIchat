@@ -1,0 +1,156 @@
+# 角色扮演AI网页说明文档
+### 1. **项目结构**
+- **前端** (`role-play-ai/frontend`):
+  - 使用 React 框架构建。
+  - 主要功能包括用户登录、角色搜索、聊天窗口（支持语音输入和文本转语音）。
+  - 样式文件 `App.css` 提供了全局样式和组件样式。
+
+- **后端** (`role-play-ai/backend`):
+  - 使用 Express 框架构建。
+  - 提供 API 接口用于处理角色搜索、用户注册/登录、以及与 AI 模型交互生成回复。
+
+- **依赖管理**:
+  - 前后端通过独立的 `package.json` 文件管理依赖。
+  - 全局根目录下的 `package.json` 提供了启动脚本，方便同时运行前后端。
+
+---
+
+### 2. **项目运行流程**
+
+#### **(1) 启动方式**
+根据 `package.json` 中的脚本配置：
+```json
+"scripts": {
+  "start:frontend": "npm --prefix role-play-ai/frontend start",
+  "start:backend": "npm --prefix role-play-ai/backend start",
+  "start:both": "npm-run-all --parallel start:frontend start:backend"
+}
+```
+可以通过以下命令启动项目：
+- **单独启动**:
+  - 启动前端：`npm run start:frontend`
+  - 启动后端：`npm run start:backend`
+- **同时启动**:
+  - 使用 `npm run start:both` 同时启动前后端。
+
+#### **(2) 后端运行逻辑**
+- **API 路由**:
+  - `/api/search`: 根据用户输入的角色名称，返回匹配的角色列表。
+  - `/api/chat`: 接收用户消息，调用 AI 模型生成回复。
+  - `/api/register` 和 `/api/login`: 处理用户注册和登录。
+
+- **AI 模型集成**:
+  - 使用 `openai` 客户端调用 DashScope 的兼容接口。
+  - 在 [generateLLMResponse](file://d:\project\role-play-ai\backend\app.js#L52-L70) 函数中，根据角色信息和用户输入生成回复。
+
+- **数据库同步**:
+  - 使用 Sequelize 定义 [User](file://d:\project\role-play-ai\backend\app.js#L8-L8) 模型，并在启动时同步数据库表结构：
+    ```javascript
+    User.sync({ force: true })
+      .then(() => {
+        console.log("数据库同步成功");
+      })
+      .catch((err) => {
+        console.error("数据库同步失败:", err);
+      });
+    ```
+
+#### **(3) 前端运行逻辑**
+- **核心组件**:
+  - `LoginPage.js`: 登录和注册页面。
+  - `App.js`: 应用主入口，控制登录状态、角色搜索和聊天窗口。
+  - `ChatWindow.js`: 聊天窗口，支持语音输入和文本转语音。
+
+- **状态管理**:
+  - 使用 React 的 `useState` 和 `useEffect` 管理组件状态。
+  - 示例：在 [ChatWindow](file://d:\project\role-play-ai\frontend\src\components\ChatWindow.js#L4-L80) 中，通过 `isListening` 状态控制语音识别的启停。
+
+- **语音识别和文本转语音**:
+  - 使用浏览器原生 API 实现：
+    - `SpeechRecognition` 或 `webkitSpeechRecognition` 用于语音识别。
+    - `SpeechSynthesisUtterance` 用于将文本转换为语音。
+
+---
+
+### 3. **关键功能实现**
+
+#### **(1) 用户登录和注册**
+- 登录和注册通过 Axios 发送 HTTP 请求到后端。
+- 示例代码（登录逻辑）：
+  ```javascript
+  const handleLogin = async () => {
+    if (!username || !password) {
+      openModal('用户名和密码不能为空！', 'error');
+      return;
+    }
+
+    try {
+      const response = await axios.post('http://localhost:5001/api/login', {
+        username,
+        password,
+      });
+
+      if (response.data.message === '登录成功') {
+        onLogin(); // 切换到登录状态
+      }
+    } catch (error) {
+      openModal('用户名或密码错误', 'error');
+    }
+  };
+  ```
+
+#### **(2) 角色搜索**
+- 用户输入角色名称后，点击搜索按钮触发 [handleSearch](file://d:\project\role-play-ai\frontend\src\App.js#L13-L18) 函数。
+- 示例代码：
+  ```javascript
+  const handleSearch = async () => {
+    const response = await axios.get(
+      `http://localhost:5001/api/search?name=${query}`
+    );
+    setCharacters(response.data);
+  };
+  ```
+
+#### **(3) 聊天功能**
+- 用户选择角色后，进入聊天窗口。
+- 支持语音输入和文本转语音：
+  ```javascript
+  const toggleSpeechRecognition = () => {
+    if (isListening) {
+      recognition.stop();
+      setIsListening(false);
+    } else {
+      const newRecognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+      newRecognition.lang = 'zh-CN';
+      newRecognition.onresult = (event) => {
+        const text = event.results[0][0].transcript;
+        handleVoiceInput(text);
+      };
+      newRecognition.onend = () => setIsListening(false);
+      setRecognition(newRecognition);
+      newRecognition.start();
+      setIsListening(true);
+    }
+  };
+  ```
+
+---
+
+### 4. **项目依赖的关键技术**
+- **前端**:
+  - React: 构建用户界面。
+  - Axios: 发送 HTTP 请求。
+  - CSS: 提供样式支持。
+
+- **后端**:
+  - Express: 提供 RESTful API。
+  - Sequelize: 管理 MySQL 数据库。
+  - OpenAI: 集成 AI 模型。
+
+- **浏览器 API**:
+  - `SpeechRecognition` 和 `SpeechSynthesisUtterance` 用于语音功能。
+
+---
+
+### 5. **总结**
+该项目通过前后端分离的方式实现了 AI 聊天功能。后端提供数据接口和 AI 服务，前端负责用户交互和界面展示。通过合理的状态管理和模块化设计，确保了代码的可维护性和扩展性。

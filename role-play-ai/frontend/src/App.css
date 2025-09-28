@@ -1,0 +1,181 @@
+/* 全局样式 */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #000000, #f7f8f8);
+  display: flex;
+  justify-content: center;
+  height: 100vh;
+}
+
+.app-title {
+  text-align: center;
+  font-size: 2rem;
+  color: #ffffff;
+  margin-bottom: 30px;
+}
+
+.search-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 4rem;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 600px;
+  height: 65px;
+  background: #ffffff;
+  border: 2px solid #ebe7e7;
+  border-radius: 50px;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.search-icon {
+  margin-left: 15px;
+  font-size: 20px;
+  color: #999;
+}
+
+.search-input {
+  flex: 1;
+  height: 100%;
+  padding: 0 15px;
+  font-size: 18px;
+  border: none;
+  outline: none;
+  background-color: transparent;
+}
+
+.search-button {
+  width: 65px;
+  height: 85%;
+  font-size: 16px;
+  color: #ffffff;
+  background: #000;
+  border: none;
+  margin-right: 0.5rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.search-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.3);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.character-list {
+  list-style: none;
+  width: 80%;
+  max-width: 100%;
+  margin: 0 auto;
+  margin-top:30px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 10px;
+  overflow-x: auto;
+}
+
+.character-list li {
+  padding: 10px 20px;
+  background-color: #ffffff;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  flex-shrink: 0; /* 防止列表项被压缩 */
+}
+
+.character-list li:hover {
+  background-color: #f0f0f0;
+}
+
+.start-voice-button {
+  width: 200px; /* 按钮宽度 */
+  height: 50px; /* 按钮高度 */
+  font-size: 18px;
+  color: #ffffff;
+  background: linear-gradient(90deg, #33475a, #296637); /* 渐变背景 */
+  border: none;
+  border-radius: 10px; /* 圆角 */
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2); /* 阴影 */
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* 悬停效果 */
+}
+
+.start-voice-button:hover {
+  transform: translateY(-2px); /* 悬停时向上移动 */
+  box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.3); /* 加深阴影 */
+}
+
+/* 对话框容器 */
+.chat-container {
+  width: 80%;
+  margin: 30px auto;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border: 1px solid #ebebeb;
+  border-radius: 10px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  max-height: 550px;
+  overflow-y: auto; /* 垂直滚动条 */
+  display: flex;
+  flex-direction: column;
+}
+
+/* 对话消息通用样式 */
+.message {
+  margin-bottom: 15px;
+  padding: 10px 15px;
+  border-radius: 10px;
+  max-width: 70%;
+  font-size: 16px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+/* 用户消息样式 */
+.user-message {
+  background-color: #141413; 
+  align-self: flex-end; /* 靠右对齐 */
+  color: #fff;
+}
+
+/* AI 消息样式 */
+.ai-message {
+  background-color: #f8f7e8; /* 白色背景 */
+  align-self: flex-start; /* 靠左对齐 */
+  color: #333;
+}
+
+/* 开始语音聊天按钮样式 */
+.start-voice-button {
+  width: 200px;
+  height: 50px;
+  font-size: 18px;
+  color: #ffffff;
+  background: #000;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin: 20px auto; /* 居中显示 */
+  display: block;
+}
+
+.start-voice-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0px 6px 8px rgba(0, 0, 0, 0.3);
+}
